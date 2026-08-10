@@ -45,11 +45,10 @@ async function loadContent(browser, bid, cid, mode, outputDir) {
     await page.goto(url, { timeout: 60000 });
     console.log(`已打开页面: ${url}`);
     try {
-        await page.waitForResponse(response =>
-            response.url().startsWith(url) && response.request().method() === 'POST', { timeout: 10000 });
+        await page.waitForSelector('#article', { timeout: 10000 });
     } catch (error) {
         if (error.name === "TimeoutError") {
-            console.error("加载错误，等待2秒后尝试读取文章内容。")
+            console.error("加载超时，等待2秒后尝试读取文章内容。")
             await delay(2000);
         } else {
             throw error;
